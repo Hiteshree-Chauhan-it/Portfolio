@@ -2,7 +2,7 @@ export const personalInfo = {
   name: "Hiteshree Chauhan",
   title: "",
   tagline:
-    "Proficient in C++, Java, and Python, with hands-on experience in backend development and a solid understanding of software fundamentals. Currently expanding expertise in Data Science, Analytics, and Artificial Intelligence/Machine Learning.",
+    "A C++ developer passionate about DSA, System Design, AI/ML, and building scalable applications with the MERN stack while actively contributing to Girlscript Summer of Code 2026.",
   email: "hiteshreechauhanit@gmail.com",
   location: "Gujarat , India",
   github: "https://github.com/Hiteshree-Chauhan-it",
@@ -13,7 +13,7 @@ export const personalInfo = {
 
 export const aboutText = {
   paragraphs: [
-    "I'm a tech enthusiast who enjoys learning, building, and exploring new technologies. Currently, I'm focused on frontend development, constantly improving my skills and understanding of how to create clean, user-friendly interfaces. Alongside this, I'm diving deeper into Data Science and AI/ML to broaden my technical perspective. I'm naturally curious and always excited to learn something new—especially in tech. I enjoy collaborating with others, sharing ideas, and working in environments where I can grow and contribute.",
+    "I'm a passionate software developer with a strong foundation in C++ and Data Structures & Algorithms. I enjoy building modern web applications with the MERN stack and am currently implementing and enhancing my full-stack skills through open-source contributions in Girlscript Summer of Code 2026. I've also recently started exploring System Design to better understand scalable software architectures. Alongside this, I'm expanding my knowledge in AI/ML using Python and libraries such as NumPy, Pandas, and Matplotlib. I enjoy collaborating on impactful projects, continuously learning new technologies, and building solutions that create real-world value.",
   ],
   facts: [
     { label: "Projects", value: "3+" },
