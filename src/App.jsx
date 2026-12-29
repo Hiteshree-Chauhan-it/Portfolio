@@ -1,37 +1,36 @@
-// ============================================
-// App.jsx — Root Component
-// Assembles all sections in order.
-// Also manages the dark/light theme.
-// ============================================
-
 import React from 'react'
 import { useTheme } from './hooks/useTheme'
 
-// Section components — each is its own file in /components
-import Navbar   from './components/Navbar'
-import Hero     from './components/Hero'
-import About    from './components/About'
-import Skills   from './components/Skills'
-import Projects from './components/Projects'
-import Contact  from './components/Contact'
-import Footer   from './components/Footer'
-import ActivityContainer from "./features/coding-activity/ActivityContainer";
+import Navbar            from './components/Navbar'
+import Hero              from './components/Hero'
+import About             from './components/About'
+import Experience        from './components/Experience'
+import Projects          from './components/Projects'
+import Skills            from './components/Skills'
+import ActivityContainer from './features/coding-activity/ActivityContainer'
+import Certifications    from './components/Certifications'
+import BeyondCode        from './components/BeyondCode'
+import Education         from './components/Education'
+import Contact           from './components/Contact'
+import Footer            from './components/Footer'
 
 function App() {
   const { theme, toggleTheme } = useTheme()
 
   return (
-    // Pass theme info to Navbar for the toggle button
     <div className="app">
       <Navbar theme={theme} toggleTheme={toggleTheme} />
 
-      {/* Main content — each <section> has an id for smooth scroll */}
       <main>
         <Hero />
         <About />
+        <Experience />
+        <Projects />
         <Skills />
         <ActivityContainer />
-        <Projects />
+        <Certifications />
+        <BeyondCode />
+        <Education />
         <Contact />
       </main>
 

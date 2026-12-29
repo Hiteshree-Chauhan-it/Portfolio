@@ -16,6 +16,112 @@
    Follows the same pattern as .skills / .projects
    ────────────────────────────────────────── */
 
+.ca-panels {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.ca-panel-box {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 1.75rem 2rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.ca-panel__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+.ca-fallback {
+  padding: 1.35rem 1.5rem;
+  border-radius: var(--radius-md);
+  background: var(--color-bg);
+  border: 1px dashed var(--color-border-strong);
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.ca-fallback__title {
+  font-weight: 600;
+  color: var(--color-text);
+  font-size: 0.95rem;
+}
+
+.ca-fallback__desc {
+  font-size: 0.9rem;
+  color: var(--color-text-secondary);
+  line-height: 1.6;
+}
+
+.ca-fallback__meta {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--color-text-muted);
+}
+
+.ca-lc-badge {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: 1rem;
+  color: var(--color-highlight);
+}
+
+.ca-lc-baseline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem 2.5rem;
+  padding: 0.95rem 1.2rem;
+  margin-bottom: 1rem;
+  border-radius: var(--radius-sm);
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+}
+
+.ca-lc-baseline__item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.ca-lc-baseline__value {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--color-accent);
+  line-height: 1.1;
+}
+
+.ca-lc-baseline__meta {
+  font-family: var(--font-mono);
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: var(--color-text);
+}
+
+.ca-lc-baseline__label {
+  font-size: 0.78rem;
+  color: var(--color-text-muted);
+}
+
+.ca-lc-card-img {
+  width: 100%;
+  max-width: 560px;
+  height: auto;
+  border-radius: var(--radius-sm);
+  display: block;
+}
+
+@media (max-width: 640px) {
+  .ca-panel-box {
+    padding: 1.25rem;
+  }
+}
+
 .ca-section {
   background: var(--color-bg);
 }

@@ -1,109 +1,86 @@
-/* ============================================
-   Skills.css
-   ============================================ */
-
-/* Filter tabs */
-.skills__tabs {
-  display: flex;
-  gap: 0.5rem;
-  flex-wrap: wrap;
-  margin-bottom: var(--space-md);
-}
-
-.skills__tab {
-  padding: 0.5rem 1.25rem;
-  border-radius: 50px;
-  border: 1.5px solid var(--color-border);
-  font-size: 0.85rem;
-  font-weight: 500;
-  color: var(--color-text-muted);
-  background: transparent;
-  transition: all var(--transition);
-}
-
-.skills__tab:hover {
-  border-color: var(--color-accent);
-  color: var(--color-accent);
-}
-
-.skills__tab--active {
-  background: var(--color-accent);
-  border-color: var(--color-accent);
-  color: #fff;
-}
-
-/* Two-column grid for skill bars */
-.skills__grid {
+.skills-categories {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: var(--space-md) var(--space-lg);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
 }
 
-/* ---- Individual Skill Bar ---- */
-.skill-bar {
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
+.skill-group {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 1.5rem 1.6rem;
+  box-shadow: var(--shadow-sm);
+  transition: border-color var(--transition), box-shadow var(--transition);
 }
 
-.skill-bar__header {
+.skill-group:hover {
+  border-color: var(--color-accent-soft);
+  box-shadow: var(--shadow-md);
+}
+
+/* Make the last wide CS group span 2 columns on desktop if odd count */
+.skill-group:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+
+.skill-group__title {
+  font-family: var(--font-display);
+  font-size: 1.18rem;
+  font-weight: 600;
+  color: var(--color-text);
+  margin-bottom: 1rem;
+  padding-bottom: 0.6rem;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.skill-group__list {
   display: flex;
-  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+.skill-pill {
+  display: inline-flex;
   align-items: center;
+  gap: 0.5rem;
+  padding: 0.45rem 0.85rem;
+  border-radius: 10px;
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--color-text-secondary);
+  transition: transform var(--transition), border-color var(--transition), background-color var(--transition), color var(--transition);
 }
 
-.skill-bar__name {
-  font-size: 0.95rem;
-  font-weight: 500;
+.skill-pill:hover {
+  transform: translateY(-2px);
+  border-color: var(--color-accent);
+  background: var(--color-accent-tint);
   color: var(--color-text);
 }
 
-.skill-bar__level {
-  font-size: 0.8rem;
-  color: var(--color-text-muted);
-  font-weight: 600;
+.skill-pill__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  height: 22px;
+  padding: 0 0.3rem;
+  border-radius: 5px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 500;
+  color: var(--color-accent);
 }
 
-/* Bar track (background) */
-.skill-bar__track {
-  height: 6px;
-  background: var(--color-border);
-  border-radius: 50px;
-  overflow: hidden;
-}
-
-/* Bar fill — width animated via JS */
-.skill-bar__fill {
-  height: 100%;
-  background: linear-gradient(
-    90deg,
-    var(--color-accent) 0%,
-    var(--color-accent-dark) 100%
-  );
-  border-radius: 50px;
-  transition: width 1s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-/* ---- MOBILE ---- */
-@media (max-width: 640px) {
-  .skills__grid {
+@media (max-width: 768px) {
+  .skills-categories {
     grid-template-columns: 1fr;
-    /* FIX: The column gap (var(--space-lg)=4rem) only applied to
-       the horizontal axis. Now single-column, just set a uniform gap. */
-    gap: var(--space-md);
   }
-}
-
-/* FIX: On very small screens reduce tab button padding so
-   all tab buttons can comfortably sit on the same row
-   without wrapping to a second line unnecessarily */
-@media (max-width: 480px) {
-  .skills__tab {
-    padding: 0.4rem 0.9rem;
-    font-size: 0.8rem;
-  }
-
-  .skills__tabs {
-    gap: 0.4rem;
+  .skill-group:last-child:nth-child(odd) {
+    grid-column: auto;
   }
 }

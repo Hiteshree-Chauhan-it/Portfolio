@@ -1,179 +1,191 @@
-/* ============================================
-   Contact.css
-   ============================================ */
-
-.contact {
-  background: var(--color-bg-alt);
-}
-
-/* Grid: left info + right form */
 .contact__grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: var(--space-lg);
+  grid-template-columns: 1fr 1.1fr;
+  gap: 3.5rem;
   align-items: start;
 }
 
-/* ---- LEFT SIDE ---- */
 .contact__intro {
-  color: var(--color-text-muted);
-  margin: var(--space-sm) 0 var(--space-md);
+  font-size: 1.02rem;
+  color: var(--color-text-secondary);
   line-height: 1.7;
+  margin-bottom: 1.75rem;
 }
 
-/* Info cards */
 .contact__info-list {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-sm);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem;
 }
 
 .contact__info-card {
-  display: flex;
-  align-items: center;
-  gap: var(--space-sm);
-  padding: var(--space-md);
-  background: var(--color-bg);
+  background: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
-  transition: all var(--transition);
+  padding: 1rem 1.15rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
 }
 
 .contact__info-card:hover {
-  border-color: var(--color-accent);
-  box-shadow: var(--shadow-md);
   transform: translateY(-2px);
-}
-
-.contact__info-icon {
-  font-size: 1.3rem;
+  border-color: var(--color-accent-soft);
+  box-shadow: var(--shadow-md);
 }
 
 .contact__info-label {
-  font-size: 0.8rem;
-  color: var(--color-text-muted);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-accent);
 }
 
 .contact__info-value {
-  font-size: 0.95rem;
+  font-size: 0.86rem;
   font-weight: 500;
   color: var(--color-text);
+  overflow-wrap: anywhere;
 }
 
-/* ---- RIGHT SIDE (FORM) ---- */
+.contact__right {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 2rem;
+  box-shadow: var(--shadow-sm);
+}
+
 .contact__form {
   display: flex;
   flex-direction: column;
-  gap: var(--space-sm);
+  gap: 1.1rem;
 }
 
-/* Field group */
+.contact__row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
 .contact__field {
   display: flex;
   flex-direction: column;
-  gap: 0.3rem;
+  gap: 0.35rem;
 }
 
 .contact__label {
-  font-size: 0.8rem;
+  font-size: 0.84rem;
   font-weight: 500;
-  color: var(--color-text-muted);
+  color: var(--color-text-secondary);
 }
 
-/* Input + textarea */
 .contact__input {
-  padding: 0.7rem 0.9rem;
-  border-radius: var(--radius-md);
-  border: 1px solid var(--color-border);
-  background: var(--color-bg);
-  font-size: 0.9rem;
-  color: var(--color-text);
-  transition: border-color var(--transition), box-shadow var(--transition);
-  /* FIX: ensure inputs never exceed their container on mobile */
   width: 100%;
+  padding: 0.75rem 0.95rem;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--color-border);
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: 0.94rem;
+  transition: border-color var(--transition), box-shadow var(--transition);
 }
 
 .contact__input:focus {
   outline: none;
   border-color: var(--color-accent);
-  box-shadow: 0 0 0 2px rgba(232, 130, 90, 0.15);
+  box-shadow: 0 0 0 3px var(--color-accent-tint);
+}
+
+.contact__input--error {
+  border-color: #b84a39;
 }
 
 .contact__textarea {
-  resize: none;
+  resize: vertical;
+  min-height: 120px;
 }
 
-/* Submit button */
-.contact__submit {
-  margin-top: var(--space-xs);
+.contact__error {
+  font-size: 0.78rem;
+  color: #b84a39;
 }
 
-/* ---- SUCCESS STATE ---- */
+.contact__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.85rem;
+  margin-top: 0.35rem;
+}
+
+.contact__submit:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.contact__submit-error {
+  padding: 0.85rem 1rem;
+  border-radius: var(--radius-sm);
+  background: rgba(184, 74, 57, 0.1);
+  border: 1px solid rgba(184, 74, 57, 0.35);
+  font-size: 0.86rem;
+  color: var(--color-text);
+  line-height: 1.5;
+}
+
+.contact__submit-error a {
+  color: var(--color-accent);
+  text-decoration: underline;
+}
+
 .contact__success {
-  background: var(--color-bg);
-  border: 1px solid var(--color-border);
-  padding: var(--space-lg);
-  border-radius: var(--radius-md);
   text-align: center;
+  padding: 2rem 1rem;
   display: flex;
   flex-direction: column;
-  gap: var(--space-sm);
   align-items: center;
+  gap: 0.8rem;
 }
 
-.contact__success-icon {
-  font-size: 2rem;
+.contact__success-badge {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  background: var(--color-accent-tint);
+  color: var(--color-accent);
 }
 
-/* ---- MOBILE ---- */
-@media (max-width: 768px) {
+.contact__success h3 {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  color: var(--color-text);
+}
+
+.contact__success p {
+  color: var(--color-text-secondary);
+}
+
+@media (max-width: 960px) {
   .contact__grid {
     grid-template-columns: 1fr;
-    /* FIX: Reduce grid gap from 4rem to 2rem on mobile */
-    gap: var(--space-md);
-  }
-
-  /* FIX: The 2rem padding inside each info card is too much
-     when the card spans the full mobile width. The icon and
-     text need less breathing room when stacked vertically.
-     Reduce to 1rem. */
-  .contact__info-card {
-    padding: var(--space-sm);
-    gap: 0.75rem;
-  }
-
-  /* FIX: Reduce the gap between info cards from 1rem to 0.6rem */
-  .contact__info-list {
-    gap: 0.6rem;
-  }
-
-  /* FIX: The success state has 4rem padding on all sides.
-     On mobile single-column, reduce to 2rem so it doesn't
-     swallow the entire viewport height. */
-  .contact__success {
-    padding: var(--space-md);
+    gap: 2.25rem;
   }
 }
 
-/* FIX: On very small screens, tighten card padding further
-   and reduce the intro margin */
-@media (max-width: 480px) {
-  .contact__intro {
-    margin-bottom: var(--space-sm);
-    font-size: 0.95rem;
+@media (max-width: 580px) {
+  .contact__info-list,
+  .contact__row {
+    grid-template-columns: 1fr;
   }
-
-  .contact__info-card {
-    padding: 0.75rem;
-  }
-
-  .contact__info-icon {
-    font-size: 1.1rem;
-  }
-
-  .contact__info-value {
-    font-size: 0.875rem;
-    /* FIX: Long email addresses can overflow on tiny screens */
-    word-break: break-all;
+  .contact__right {
+    padding: 1.35rem;
   }
 }

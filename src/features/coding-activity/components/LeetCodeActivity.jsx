@@ -1,76 +1,75 @@
-// ============================================================
-// components/LeetCodeActivity.jsx
-// LeetCode panel — displays the official leetcard stats card
-// (which includes the heatmap) and links to the real profile.
-//
-// No data-fetching needed: the card is a self-contained SVG
-// served by leetcard.jacoblin.cool and always up-to-date.
-// ============================================================
-
-import React from "react";
-
-const USERNAME    = "Hiteshree_chauhan_it";
-const PROFILE_URL = `https://leetcode.com/${USERNAME}/`;
-
-// The card auto-updates; theme=light keeps it readable in both
-// site themes since the SVG has its own white background.
-const CARD_URL =
-  `https://leetcard.jacoblin.cool/${USERNAME}?theme=light&font=Inter&ext=heatmap`;
+import React, { useState } from 'react'
+import { useIsDarkTheme } from '../hooks/useIsDarkTheme'
+import { leetcodeBaseline } from '../../../data/portfolioData'
 
 export default function LeetCodeActivity() {
+  const isDark = useIsDarkTheme()
+  const [imgError, setImgError] = useState(false)
+
+  const cardTheme = isDark ? 'dark' : 'light'
+  const cardUrl = `https://leetcard.jacoblin.cool/${leetcodeBaseline.username}?theme=${cardTheme}&font=DM%20Sans&ext=heatmap`
+
   return (
     <div>
-      {/* ── Panel header ── */}
       <div className="ca-panel__header">
         <div className="ca-panel__title-group">
           <div className="ca-panel__icon-title">
-            <span
-              style={{
-                fontFamily: "var(--font-display)",
-                fontWeight: 700,
-                fontSize: "1.2rem",
-                color: "#d4902a",
-              }}
-              aria-hidden
-            >
-              {"{}"}
+            <span className="ca-lc-badge" aria-hidden="true">
+              {'{}'}
             </span>
             <h3 className="ca-panel__title">LeetCode Activity</h3>
           </div>
           <p className="ca-panel__desc">
-            My problem-solving stats on LeetCode.
+            @{leetcodeBaseline.username} · {leetcodeBaseline.problemsSolved} problems solved (resume baseline)
           </p>
         </div>
-      </div>
 
-      {/* ── Stats card (leetcard embed) ── */}
-      <div className="ca-card">
-        <div className="ca-card__inner" style={{ padding: "var(--space-sm)" }}>
-          <img
-            src={CARD_URL}
-            alt={`LeetCode stats for ${USERNAME}`}
-            style={{
-              width: "100%",
-              height: "auto",
-              borderRadius: "var(--radius-sm)",
-              display: "block",
-            }}
-            loading="lazy"
-          />
+        <div className="ca-panel__actions">
+          <a
+            href={leetcodeBaseline.profileUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn btn--primary btn--sm"
+          >
+            LeetCode Profile ↗
+          </a>
         </div>
       </div>
 
-      {/* ── Profile link ── */}
-      <div style={{ textAlign: "center", marginBottom: "var(--space-md)" }}>
-        <a
-          href={PROFILE_URL}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="btn btn--primary"
-        >
-          View My LeetCode Profile →
-        </a>
+      {/* Baseline summary bar */}
+      <div className="ca-lc-baseline">
+        <div className="ca-lc-baseline__item">
+          <span className="ca-lc-baseline__value">{leetcodeBaseline.problemsSolved}</span>
+          <span className="ca-lc-baseline__label">Problems Solved (Baseline)</span>
+        </div>
+        <div className="ca-lc-baseline__item">
+          <span className="ca-lc-baseline__meta">{leetcodeBaseline.lastUpdated}</span>
+          <span className="ca-lc-baseline__label">Data Source</span>
+        </div>
       </div>
+
+      {!imgError ? (
+        <div className="ca-card">
+          <div className="ca-card__inner" style={{ padding: 'var(--space-sm)' }}>
+            <img
+              src={cardUrl}
+              alt={`LeetCode difficulty stats and activity heatmap for ${leetcodeBaseline.username}`}
+              className="ca-lc-card-img"
+              loading="lazy"
+              onError={() => setImgError(true)}
+            />
+          </div>
+        </div>
+      ) : (
+        <div className="ca-fallback" role="status">
+          <p className="ca-fallback__title">Live LeetCode card is currently unavailable.</p>
+          <p className="ca-fallback__desc">
+            Verified baseline: <strong>{leetcodeBaseline.problemsSolved}</strong> algorithmic problems solved in C++ &amp; Java.
+            Visit the LeetCode profile directly for live difficulty breakdowns and recent submissions.
+          </p>
+          <span className="ca-fallback__meta">Last updated: {leetcodeBaseline.lastUpdated}</span>
+        </div>
+      )}
     </div>
-  );
+  )
 }

@@ -1,63 +1,96 @@
 /* ============================================
    GLOBAL STYLES — global.css
-   All CSS variables + resets live here.
-   Edit the :root variables to change the
-   entire site's color theme instantly.
+   Editorial Portfolio Design System
+   Palette: Forest Green, Muted Sage, Warm Ivory,
+   Espresso, Taupe, Sand, Beige (+ Charcoal & Terracotta in Dark)
    ============================================ */
 
-/* ---------- CSS VARIABLES (Light Mode) ---------- */
+/* ---------- CSS VARIABLES (Light Mode — Warm Ivory & Forest) ---------- */
 :root {
-  /* Colors */
-  --color-bg:         #FAFAF8;      /* Warm off-white background */
-  --color-bg-alt:     #F0EDE6;      /* Slightly darker card bg */
-  --color-text:       #1A1A2E;      /* Deep navy text */
-  --color-text-muted: #6B6B7B;      /* Muted grey for secondary text */
-  --color-accent:     #E8825A;      /* Warm coral accent */
-  --color-accent-dark:#C86A44;      /* Darker coral for hover states */
-  --color-border:     #E0DDD6;      /* Subtle border */
-  --color-white:      #FFFFFF;
+  color-scheme: light;
+
+  /* Core Palette Tokens */
+  --palette-forest:     #2F5A55;
+  --palette-sage:       #6F9B90;
+  --palette-soft-sage:  #9EC2B3;
+  --palette-light-sage: #CFD8C4;
+  --palette-ivory:      #FAF6F0;
+  --palette-espresso:   #291C0E;
+  --palette-taupe:      #A78D78;
+  --palette-sand:       #E1D4C2;
+  --palette-beige:      #E8DDCF;
+
+  /* Semantic Surface & Text Tokens */
+  --color-bg:           #FAF6F0;
+  --color-bg-alt:       #E8DDCF;
+  --color-surface:      #FFFFFF;
+  --color-surface-soft: #F3EDE3;
+  --color-text:         #291C0E;
+  --color-text-secondary:#4E4237;
+  --color-text-muted:   #7A6756;
+  --color-accent:       #2F5A55;
+  --color-accent-soft:  #6F9B90;
+  --color-accent-tint:  rgba(47, 90, 85, 0.08);
+  --color-accent-dark:  #234642;
+  --color-highlight:    #A78D78;
+  --color-border:       #E1D4C2;
+  --color-border-strong:#CBBBA6;
+  --color-white:        #FFFFFF;
+  --color-on-accent:    #FAF6F0;
 
   /* Typography */
   --font-display: 'Playfair Display', Georgia, serif;
-  --font-body:    'DM Sans', system-ui, sans-serif;
+  --font-body:    'DM Sans', system-ui, -apple-system, sans-serif;
+  --font-mono:    'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
 
   /* Spacing */
   --space-xs:  0.5rem;
   --space-sm:  1rem;
   --space-md:  2rem;
-  --space-lg:  4rem;
-  --space-xl:  8rem;
+  --space-lg:  4.5rem;
+  --space-xl:  7rem;
 
-  /* Borders */
+  /* Radii */
   --radius-sm: 8px;
-  --radius-md: 16px;
-  --radius-lg: 24px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
 
   /* Shadows */
-  --shadow-sm: 0 2px 8px rgba(26,26,46,0.06);
-  --shadow-md: 0 8px 32px rgba(26,26,46,0.10);
-  --shadow-lg: 0 16px 48px rgba(26,26,46,0.14);
+  --shadow-sm: 0 2px 10px rgba(41, 28, 14, 0.05);
+  --shadow-md: 0 10px 30px rgba(41, 28, 14, 0.08);
+  --shadow-lg: 0 20px 50px rgba(41, 28, 14, 0.11);
 
   /* Transitions */
-  --transition: 0.3s ease;
+  --transition: 0.28s cubic-bezier(0.22, 1, 0.36, 1);
 
-  /* Navbar height — used for scroll offset */
-  --navbar-height: 70px;
+  /* Navbar height */
+  --navbar-height: 74px;
 }
 
-/* ---------- CSS VARIABLES (Dark Mode) ---------- */
+/* ---------- CSS VARIABLES (Dark Mode — Deep Charcoal, Sage & Subtle Terracotta) ---------- */
 [data-theme="dark"] {
-  --color-bg:         #0F1117;
-  --color-bg-alt:     #1A1B26;
-  --color-text:       #F0EDE6;
-  --color-text-muted: #9A9AAA;
-  --color-accent:     #E8825A;
-  --color-accent-dark:#F0976E;
-  --color-border:     #2A2B3A;
-  --color-white:      #1A1B26;
-  --shadow-sm: 0 2px 8px rgba(0,0,0,0.2);
-  --shadow-md: 0 8px 32px rgba(0,0,0,0.3);
-  --shadow-lg: 0 16px 48px rgba(0,0,0,0.4);
+  color-scheme: dark;
+
+  --color-bg:           #161918;
+  --color-bg-alt:       #1E2321;
+  --color-surface:      #1D2220;
+  --color-surface-soft: #242A27;
+  --color-text:         #F4EFE6;
+  --color-text-secondary:#D5CEC2;
+  --color-text-muted:   #9BA69F;
+  --color-accent:       #6F9B90;
+  --color-accent-soft:  #9EC2B3;
+  --color-accent-tint:  rgba(111, 155, 144, 0.14);
+  --color-accent-dark:  #86B1A6;
+  --color-highlight:    #C97E63; /* Subtle terracotta accent */
+  --color-border:       #2C3330;
+  --color-border-strong:#3B4440;
+  --color-white:        #1D2220;
+  --color-on-accent:    #111514;
+
+  --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.25);
+  --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.36);
+  --shadow-lg: 0 24px 56px rgba(0, 0, 0, 0.48);
 }
 
 /* ---------- RESET ---------- */
@@ -67,13 +100,10 @@
   padding: 0;
 }
 
-/* Smooth scrolling for anchor links */
 html {
   scroll-behavior: smooth;
   scroll-padding-top: var(--navbar-height);
-  /* FIX: prevents any absolutely/fixed positioned element from
-     creating a horizontal scrollbar on mobile */
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 body {
@@ -84,8 +114,7 @@ body {
   font-size: 1rem;
   transition: background-color var(--transition), color var(--transition);
   -webkit-font-smoothing: antialiased;
-  /* FIX: clips any element that accidentally overflows the viewport width */
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 img {
@@ -106,69 +135,99 @@ button {
   cursor: pointer;
   border: none;
   background: none;
-  font-family: var(--font-body);
+  font-family: inherit;
+  color: inherit;
+}
+
+/* Focus ring for keyboard accessibility */
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+  border-radius: 4px;
 }
 
 /* ---------- REUSABLE SECTION STYLES ---------- */
 .section {
   padding: var(--space-lg) var(--space-md);
+  position: relative;
+}
+
+.section--alt {
+  background-color: var(--color-surface-soft);
 }
 
 .section__inner {
-  max-width: 1100px;
+  max-width: 1140px;
   margin: 0 auto;
-  /* FIX: ensures the inner wrapper never exceeds its parent's width,
-     preventing hidden content or horizontal scroll from child elements */
   width: 100%;
 }
 
-/* Section heading block used in every section */
+.section__header {
+  max-width: 680px;
+  margin-bottom: 2.75rem;
+}
+
 .section__tag {
-  font-family: var(--font-body);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-mono);
   font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.15em;
+  font-weight: 500;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--color-accent);
-  margin-bottom: var(--space-xs);
+  margin-bottom: 0.65rem;
+}
+
+.section__tag::before {
+  content: '';
+  width: 18px;
+  height: 1.5px;
+  background: var(--color-accent);
+  display: inline-block;
 }
 
 .section__title {
   font-family: var(--font-display);
-  font-size: clamp(2rem, 4vw, 3rem);
-  font-weight: 700;
+  font-size: clamp(2rem, 4vw, 2.85rem);
+  font-weight: 600;
   color: var(--color-text);
-  margin-bottom: var(--space-md);
-  line-height: 1.2;
+  margin-bottom: 0.85rem;
+  line-height: 1.18;
+  letter-spacing: -0.015em;
 }
 
 .section__subtitle {
-  font-size: 1.1rem;
+  font-size: 1.05rem;
   color: var(--color-text-muted);
-  max-width: 600px;
-  margin-bottom: var(--space-md);
+  line-height: 1.65;
 }
 
-/* ---------- REUSABLE BUTTON ---------- */
+/* ---------- REUSABLE BUTTONS ---------- */
 .btn {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 0.5rem;
-  padding: 0.85rem 2rem;
-  border-radius: 50px;
+  padding: 0.8rem 1.65rem;
+  border-radius: 999px;
   font-family: var(--font-body);
-  font-size: 0.95rem;
+  font-size: 0.92rem;
   font-weight: 500;
-  transition: all var(--transition);
+  transition: transform var(--transition), background-color var(--transition), border-color var(--transition), box-shadow var(--transition), color var(--transition);
+  white-space: nowrap;
 }
 
 .btn--primary {
   background: var(--color-accent);
-  color: #fff;
+  color: var(--color-on-accent);
+  border: 1.5px solid var(--color-accent);
 }
 
 .btn--primary:hover {
   background: var(--color-accent-dark);
+  border-color: var(--color-accent-dark);
   transform: translateY(-2px);
   box-shadow: var(--shadow-md);
 }
@@ -176,21 +235,26 @@ button {
 .btn--outline {
   background: transparent;
   color: var(--color-text);
-  border: 1.5px solid var(--color-border);
+  border: 1.5px solid var(--color-border-strong);
 }
 
 .btn--outline:hover {
   border-color: var(--color-accent);
   color: var(--color-accent);
+  background: var(--color-accent-tint);
   transform: translateY(-2px);
 }
 
+.btn--sm {
+  padding: 0.5rem 1.1rem;
+  font-size: 0.84rem;
+}
+
 /* ---------- FADE-IN ANIMATION ---------- */
-/* Applied via JS IntersectionObserver to animate sections in */
 .fade-in {
   opacity: 0;
-  transform: translateY(28px);
-  transition: opacity 0.7s ease, transform 0.7s ease;
+  transform: translateY(22px);
+  transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .fade-in.visible {
@@ -198,11 +262,10 @@ button {
   transform: translateY(0);
 }
 
-/* Staggered children — each child animates with a small delay */
 .fade-in-child {
   opacity: 0;
-  transform: translateY(20px);
-  transition: opacity 0.6s ease, transform 0.6s ease;
+  transform: translateY(16px);
+  transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .fade-in-child.visible {
@@ -210,24 +273,36 @@ button {
   transform: translateY(0);
 }
 
-/* ---------- RESPONSIVE HELPERS ---------- */
-@media (max-width: 768px) {
-  .section {
-    padding: var(--space-md) var(--space-sm);
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .fade-in, .fade-in-child {
+    opacity: 1;
+    transform: none;
   }
 }
 
-/* FIX: On very small screens reduce section side padding slightly
-   so content has more room without touching screen edges */
+/* ---------- RESPONSIVE HELPERS ---------- */
+@media (max-width: 768px) {
+  .section {
+    padding: 3.5rem 1.25rem;
+  }
+  .section__header {
+    margin-bottom: 2rem;
+  }
+}
+
 @media (max-width: 480px) {
   .section {
-    padding: var(--space-md) 0.75rem;
+    padding: 3rem 1rem;
   }
-
-  /* FIX: Reduce the section title minimum size on tiny screens
-     so it doesn't break into awkward line lengths */
   .section__title {
-    font-size: clamp(1.75rem, 7vw, 3rem);
-    margin-bottom: var(--space-sm);
+    font-size: clamp(1.75rem, 7vw, 2.5rem);
   }
 }

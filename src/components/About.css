@@ -1,143 +1,100 @@
-/* ============================================
-   About.css
-   ============================================ */
-
-.about {
-  background: var(--color-bg-alt);
-}
-
-/* Two-column grid */
 .about__grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: var(--space-lg);
-  align-items: center;
+  grid-template-columns: 1.2fr 0.9fr;
+  gap: 3.5rem;
+  align-items: start;
 }
 
-/* Text column */
-.about__para {
-  color: var(--color-text-muted);
-  margin-bottom: var(--space-sm);
-  font-size: 1.05rem;
-  line-height: 1.8;
-}
-
-/* Contact pills row */
-.about__contact-row {
+.about__paragraphs {
   display: flex;
-  gap: var(--space-sm);
+  flex-direction: column;
+  gap: 1rem;
+  margin-bottom: 1.75rem;
+}
+
+.about__para {
+  color: var(--color-text-secondary);
+  font-size: 1.02rem;
+  line-height: 1.75;
+}
+
+.about__meta-row {
+  display: flex;
   flex-wrap: wrap;
-  margin-top: var(--space-md);
+  gap: 1.5rem 2.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--color-border);
 }
 
-.about__pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  padding: 0.5rem 1rem;
-  background: var(--color-bg);
-  border: 1px solid var(--color-border);
-  border-radius: 50px;
-  font-size: 0.85rem;
+.about__meta-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.about__meta-label {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
   color: var(--color-text-muted);
 }
 
-.about__pill--link {
-  transition: all var(--transition);
-  color: var(--color-text-muted);
+.about__meta-value {
+  font-size: 0.94rem;
+  font-weight: 500;
+  color: var(--color-text);
 }
 
-.about__pill--link:hover {
-  border-color: var(--color-accent);
-  color: var(--color-accent);
-}
-
-/* Stats grid (2×2) */
+/* Stats Grid */
 .about__stats {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: var(--space-sm);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
 }
 
 .about__stat-card {
-  background: var(--color-bg);
+  background: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
-  padding: var(--space-md);
+  padding: 1.65rem 1.35rem;
   display: flex;
   flex-direction: column;
-  gap: 0.4rem;
-  transition: border-color var(--transition), box-shadow var(--transition);
+  gap: 0.45rem;
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
 }
 
 .about__stat-card:hover {
-  border-color: var(--color-accent);
+  transform: translateY(-3px);
+  border-color: var(--color-accent-soft);
   box-shadow: var(--shadow-md);
 }
 
 .about__stat-value {
   font-family: var(--font-display);
-  font-size: 2.2rem;
+  font-size: clamp(1.85rem, 3vw, 2.35rem);
   font-weight: 700;
+  line-height: 1.1;
   color: var(--color-accent);
-  line-height: 1;
 }
 
 .about__stat-label {
-  font-size: 0.85rem;
-  color: var(--color-text-muted);
+  font-size: 0.88rem;
   font-weight: 500;
+  color: var(--color-text-secondary);
+  line-height: 1.4;
 }
 
-/* ---- MOBILE ---- */
-@media (max-width: 768px) {
+@media (max-width: 900px) {
   .about__grid {
     grid-template-columns: 1fr;
-    gap: var(--space-md);
-  }
-
-  .about__stats {
-    order: -1;
-  }
-
-  /* FIX: At 768px, the stats are now full-width stacked.
-     2-column grid is fine here — but 2rem inside each card
-     is too much. Reduce to 1rem so the value + label
-     have comfortable room without excessive whitespace. */
-  .about__stat-card {
-    padding: var(--space-sm);
-  }
-
-  /* FIX: Scale down the stat value slightly on mobile
-     so it doesn't feel oversized in the smaller card */
-  .about__stat-value {
-    font-size: 1.8rem;
+    gap: 2.25rem;
   }
 }
 
-/* FIX: On very small screens, give each pill full width
-   so they stack cleanly instead of awkwardly wrapping mid-text */
 @media (max-width: 480px) {
-  .about__contact-row {
-    flex-direction: column;
-    gap: 0.5rem;
-  }
-
-  .about__pill {
-    width: 100%;
-    justify-content: flex-start;
-  }
-
-  /* FIX: Reduce stat gap on tiny screens */
   .about__stats {
-    gap: 0.5rem;
-  }
-
-  .about__stat-card {
-    padding: 0.75rem;
-  }
-
-  .about__stat-value {
-    font-size: 1.6rem;
+    grid-template-columns: 1fr;
   }
 }

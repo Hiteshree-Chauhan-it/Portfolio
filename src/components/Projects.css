@@ -1,148 +1,351 @@
-/* ============================================
-   Projects.css
-   ============================================ */
-
-.projects {
-  background: var(--color-bg);
+.featured-projects__list {
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+  margin-bottom: 4rem;
 }
 
-/* Grid layout */
-.projects__grid {
+.featured-project {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: var(--space-lg);
-  margin-top: var(--space-lg);
+  grid-template-columns: 1fr 1.15fr;
+  gap: 2.25rem;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 2rem;
+  box-shadow: var(--shadow-sm);
+  align-items: center;
+  transition: border-color var(--transition), box-shadow var(--transition);
 }
 
-/* ---- PROJECT CARD ---- */
-.project-card {
+.featured-project:hover {
+  border-color: var(--color-accent-soft);
+  box-shadow: var(--shadow-md);
+}
+
+.featured-project--reversed .featured-project__media {
+  order: 2;
+}
+
+.featured-project__kicker,
+.eng-card__kicker {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--color-accent);
+  margin-bottom: 0.35rem;
+}
+
+.featured-project__title {
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 2.5vw, 2rem);
+  font-weight: 700;
+  color: var(--color-text);
+  line-height: 1.2;
+  margin-bottom: 0.25rem;
+}
+
+.featured-project__subtitle {
+  font-size: 0.96rem;
+  font-weight: 500;
+  color: var(--color-text-muted);
+  margin-bottom: 0.9rem;
+}
+
+.featured-project__desc {
+  font-size: 0.96rem;
+  color: var(--color-text-secondary);
+  line-height: 1.68;
+  margin-bottom: 1rem;
+}
+
+.featured-project__problem,
+.eng-card__problem {
+  padding: 0.85rem 1rem;
+  border-radius: var(--radius-sm);
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  margin-bottom: 1rem;
+}
+
+.featured-project__problem p,
+.eng-card__problem p {
+  font-size: 0.89rem;
+  color: var(--color-text-secondary);
+  line-height: 1.55;
+}
+
+.featured-project__label {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-accent);
+  margin-bottom: 0.35rem;
+}
+
+.featured-project__contributions {
+  margin-bottom: 1.15rem;
+}
+
+.featured-project__contributions ul,
+.eng-card__highlights {
+  display: flex;
+  flex-direction: column;
+  gap: 0.42rem;
+}
+
+.featured-project__contributions li,
+.eng-card__highlights li {
   position: relative;
-  background: var(--color-bg-alt);
+  padding-left: 1.05rem;
+  font-size: 0.9rem;
+  color: var(--color-text-secondary);
+  line-height: 1.55;
+}
+
+.featured-project__contributions li::before,
+.eng-card__highlights li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.56rem;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--color-accent);
+}
+
+.featured-project__stack,
+.eng-card__stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-bottom: 1.25rem;
+}
+
+.project-tag {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  padding: 0.22rem 0.6rem;
+  border-radius: 6px;
+  background: var(--color-surface-soft);
+  border: 1px solid var(--color-border);
+  color: var(--color-text-secondary);
+}
+
+.featured-project__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+/* Preview Window */
+.project-preview {
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+
+.project-preview--image img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+}
+
+.project-preview__chrome {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.65rem 0.95rem;
+  background: var(--color-surface-soft);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.project-preview__dots {
+  display: inline-flex;
+  gap: 5px;
+}
+
+.project-preview__dots i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-border-strong);
+  display: block;
+}
+
+.project-preview__url {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--color-text-muted);
+}
+
+.project-preview__canvas {
+  padding: 1.35rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  min-height: 210px;
+  justify-content: center;
+}
+
+.preview-ui-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.preview-pill {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  color: var(--color-text-secondary);
+}
+
+.preview-pill--accent {
+  background: var(--color-accent-tint);
+  border-color: var(--color-accent-soft);
+  color: var(--color-accent);
+  font-weight: 500;
+}
+
+.preview-ui-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.preview-card-mini {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  padding: 0.85rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.preview-card-mini__kicker {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-text-muted);
+}
+
+.preview-card-mini strong {
+  font-size: 0.88rem;
+  color: var(--color-text);
+}
+
+.preview-card-mini__meta {
+  font-size: 0.76rem;
+  color: var(--color-accent);
+}
+
+/* Engineering Work Section */
+.eng-work__header {
+  margin-bottom: 1.75rem;
+}
+
+.eng-work__title {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 2.5vw, 1.95rem);
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.eng-work__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.75rem;
+}
+
+.eng-card {
+  background: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  transition: all var(--transition);
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
 }
 
-.project-card:hover {
-  border-color: var(--color-accent);
+.eng-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--color-accent-soft);
   box-shadow: var(--shadow-md);
-  transform: translateY(-4px);
 }
 
-/* Top accent line */
-.project-card__accent {
-  height: 3px;
-  background: linear-gradient(
-    90deg,
-    var(--color-accent),
-    var(--color-accent-dark)
-  );
+.eng-card__preview .project-preview {
+  border: none;
+  border-bottom: 1px solid var(--color-border);
+  border-radius: 0;
 }
 
-/* Body */
-.project-card__body {
-  padding: var(--space-md);
+.eng-card__preview .project-preview__canvas {
+  min-height: 155px;
+  padding: 1rem;
 }
 
-.project-card__title {
-  font-size: 1.2rem;
+.eng-card__body {
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  flex: 1;
+}
+
+.eng-card__title {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
   font-weight: 600;
-  margin-bottom: var(--space-xs);
+  color: var(--color-text);
 }
 
-.project-card__desc {
-  font-size: 0.9rem;
-  color: var(--color-text-muted);
+.eng-card__desc {
+  font-size: 0.93rem;
+  color: var(--color-text-secondary);
   line-height: 1.6;
-  margin-bottom: var(--space-sm);
 }
 
-/* Tags */
-.project-card__tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem;
+.eng-card__stack {
+  margin-top: auto;
+  margin-bottom: 0;
+  padding-top: 0.5rem;
 }
 
-.project-card__tag {
-  font-size: 0.7rem;
-  padding: 0.3rem 0.6rem;
-  border-radius: 50px;
-  background: var(--color-bg);
-  border: 1px solid var(--color-border);
-  color: var(--color-text-muted);
-}
-
-/* Links */
-.project-card__links {
-  display: flex;
-  gap: var(--space-sm);
-  padding: var(--space-md);
-  border-top: 1px solid var(--color-border);
-}
-
-/* More section */
-.projects__more {
+.projects__footer {
+  margin-top: 2.75rem;
   text-align: center;
-  margin-top: var(--space-lg);
 }
 
-.projects__more-text {
-  color: var(--color-text-muted);
-  margin-bottom: var(--space-sm);
-}
-
-/* ---- MOBILE ---- */
-@media (max-width: 768px) {
-  .projects__grid {
+@media (max-width: 960px) {
+  .featured-project {
     grid-template-columns: 1fr;
-    /* FIX: The 4rem gap between stacked cards on mobile is excessive.
-       Reduce to 1.5rem so cards feel grouped, not scattered. */
     gap: 1.5rem;
-    /* FIX: 4rem top margin wastes too much space above the grid
-       on mobile. Reduce to match the section's body rhythm. */
-    margin-top: var(--space-md);
+    padding: 1.5rem;
   }
-
-  /* FIX: The 2rem body padding inside each card is too generous
-     on mobile. The card body is now narrower (full viewport width
-     minus section padding), so reduce to 1.25rem. */
-  .project-card__body {
-    padding: 1.25rem;
+  .featured-project--reversed .featured-project__media {
+    order: 0;
   }
-
-  /* FIX: Same reasoning — reduce the links footer padding
-     so it feels proportional to the reduced body padding. */
-  .project-card__links {
-    padding: 0.9rem 1.25rem;
-    gap: 0.6rem;
-  }
-
-  /* FIX: Reduce the "more projects" top margin on mobile */
-  .projects__more {
-    margin-top: var(--space-md);
+  .eng-work__grid {
+    grid-template-columns: 1fr;
   }
 }
 
-/* FIX: On very small screens, tighten card padding further
-   and make the link buttons smaller so they both fit in one row */
-@media (max-width: 480px) {
-  .project-card__body {
-    padding: var(--space-sm);
-  }
-
-  .project-card__links {
-    padding: 0.75rem var(--space-sm);
-    flex-wrap: wrap;
-  }
-
-  /* Slightly reduce the link buttons so they fit side-by-side */
-  .project-card__links .btn {
-    padding: 0.6rem 1rem;
-    font-size: 0.85rem;
+@media (max-width: 520px) {
+  .preview-ui-grid {
+    grid-template-columns: 1fr;
   }
 }
