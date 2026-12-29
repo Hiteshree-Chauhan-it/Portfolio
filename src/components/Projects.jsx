@@ -9,14 +9,24 @@ function FeaturedProjectCard({ project, index }) {
 
   return (
     <article className={`featured-project fade-in-child ${isReversed ? 'featured-project--reversed' : ''}`}>
+      {/* Mobile-first header shown above preview on small screens */}
+      <div className="featured-project__mobile-head">
+        <span className="featured-project__kicker">Featured Project 0{index + 1}</span>
+        <h3 className="featured-project__title">{project.name}</h3>
+        <p className="featured-project__subtitle">{project.subtitle}</p>
+      </div>
+
       <div className="featured-project__media">
         <ProjectPreview project={project} />
       </div>
 
       <div className="featured-project__content">
-        <span className="featured-project__kicker">Featured Project 0{index + 1}</span>
-        <h3 className="featured-project__title">{project.name}</h3>
-        <p className="featured-project__subtitle">{project.subtitle}</p>
+        <div className="featured-project__desktop-head">
+          <span className="featured-project__kicker">Featured Project 0{index + 1}</span>
+          <h3 className="featured-project__title">{project.name}</h3>
+          <p className="featured-project__subtitle">{project.subtitle}</p>
+        </div>
+
         <p className="featured-project__desc">{project.description}</p>
 
         <div className="featured-project__problem">
@@ -41,28 +51,30 @@ function FeaturedProjectCard({ project, index }) {
           ))}
         </div>
 
-        <div className="featured-project__links">
-          {project.githubLink && (
-            <a
-              href={project.githubLink}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn btn--outline btn--sm"
-            >
-              GitHub Repository ↗
-            </a>
-          )}
-          {project.liveLink && (
-            <a
-              href={project.liveLink}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn btn--primary btn--sm"
-            >
-              Live Demo ↗
-            </a>
-          )}
-        </div>
+        {(project.githubLink || project.liveLink) && (
+          <div className="featured-project__links">
+            {project.githubLink && (
+              <a
+                href={project.githubLink}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn btn--outline btn--sm"
+              >
+                GitHub Repository ↗
+              </a>
+            )}
+            {project.liveLink && (
+              <a
+                href={project.liveLink}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn btn--primary btn--sm"
+              >
+                Live Demo ↗
+              </a>
+            )}
+          </div>
+        )}
       </div>
     </article>
   )
@@ -118,14 +130,12 @@ function Projects() {
             </p>
           </div>
 
-          {/* Standalone Featured Projects */}
           <div className="featured-projects__list">
             {featuredProjects.map((project, idx) => (
               <FeaturedProjectCard key={project.id} project={project} index={idx} />
             ))}
           </div>
 
-          {/* Fellowship Engineering Work */}
           <div className="eng-work">
             <div className="eng-work__header">
               <p className="section__tag">Fellowship Engineering</p>
